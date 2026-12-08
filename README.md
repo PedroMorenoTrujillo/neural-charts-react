@@ -1,6 +1,10 @@
 # Neural Charts for React
 
+[English](#quick-start) · [Español](#español)
+
 React 19 adapter for Neural Charts Web. Render interactive SVG charts with the same data, options and events as the Web renderer.
+
+## Quick start
 
 ```sh
 npm install @neural-charts/react @neural-charts/web
@@ -34,3 +38,15 @@ Give the chart container an available width. Replace data and options when they 
 Use a React ref and `getController()` to access exports. The controller is available after the chart mounts.
 
 [Documentation and runnable examples](https://charts.neuralui.org/docs/react?framework=react)
+
+## Español
+
+Adaptador de Neural Charts Web para React 19. En una aplicación React DOM 19, instala el adaptador y el renderer:
+
+```sh
+npm install @neural-charts/react @neural-charts/web
+```
+
+Importa `Chart` desde `@neural-charts/react` y pasa los datos y opciones como props. El [ejemplo anterior](#quick-start) muestra una serie de línea y estado controlado para la visibilidad de las series. Pasa un `instanceId` estable si necesitas identificar una gráfica concreta.
+
+Consulta la [guía de React](https://charts.neuralui.org/docs/react?framework=react&lang=es) para ver eventos, personalización y ejemplos.
