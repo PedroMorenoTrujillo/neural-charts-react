@@ -46,6 +46,22 @@ function setup(t, strict = false) {
   return { mounts, render };
 }
 
+test('forwards Gantt edits and drag phases to current React callbacks', async t => {
+  const { mounts, render } = setup(t, true);
+  const stale = mock.fn(), edit = mock.fn(), drag = mock.fn();
+  await render({ data, options, onGanttTaskEdit: stale });
+  await render({ data, options, onGanttTaskEdit: edit, onGanttDrag: drag });
+  const { host } = mounts.at(-1);
+  const chart = host.appendChild(document.createElement('div'));
+  const editDetail = { taskId: 'assembly', action: 'move' };
+  const dragDetail = { taskId: 'assembly', phase: 'cancel' };
+  chart.dispatchEvent(new window.CustomEvent('neural-gantt-task-edit', { detail: editDetail, bubbles: true }));
+  chart.dispatchEvent(new window.CustomEvent('neural-gantt-drag', { detail: dragDetail, bubbles: true }));
+  assert.equal(stale.mock.callCount(), 0);
+  assert.deepEqual(edit.mock.calls.map(call => call.arguments), [[editDetail]]);
+  assert.deepEqual(drag.mock.calls.map(call => call.arguments), [[dragDetail]]);
+});
+
 test('renders a host, keeps a controller across updates, and uses fresh callbacks', async t => {
   const { mounts, render } = setup(t);
   const ref = createRef();
