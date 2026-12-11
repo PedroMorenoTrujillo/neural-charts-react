@@ -1,5 +1,5 @@
 import { createChart } from '@neural-charts/web';
-import type { ChartController, ChartData, ChartMountOptions, ChartOptions } from '@neural-charts/web';
+import type { ChartController, ChartData, ChartGanttDragEvent, ChartGanttTaskEdit, ChartMountOptions, ChartOptions } from '@neural-charts/web';
 import { useEffect, useId, useImperativeHandle, useRef } from 'react';
 import type { Ref } from 'react';
 
@@ -36,6 +36,19 @@ export function Chart(props: ChartProps) {
     callbacks.current = props;
   }, [props]);
 
+  useEffect(() => {
+    const element = host.current;
+    if (!element) return;
+    const edit = (event: Event) => callbacks.current.onGanttTaskEdit?.((event as CustomEvent<ChartGanttTaskEdit>).detail);
+    const drag = (event: Event) => callbacks.current.onGanttDrag?.((event as CustomEvent<ChartGanttDragEvent>).detail);
+    element.addEventListener('neural-gantt-task-edit', edit);
+    element.addEventListener('neural-gantt-drag', drag);
+    return () => {
+      element.removeEventListener('neural-gantt-task-edit', edit);
+      element.removeEventListener('neural-gantt-drag', drag);
+    };
+  }, []);
+
   useEffect(() => () => {
     mounted.current?.controller.destroy();
     mounted.current = null;
@@ -55,6 +68,8 @@ export function Chart(props: ChartProps) {
         ...(synchronization === undefined ? {} : { synchronization }),
         content,
         onPointActivate: event => callbacks.current.onPointActivate?.(event),
+        onNetworkNodeEdit: event => callbacks.current.onNetworkNodeEdit?.(event),
+        onPlotActivate: event => callbacks.current.onPlotActivate?.(event),
         onSelectionChange: selected => callbacks.current.onSelectionChange?.(selected),
         onHiddenSeriesChange: hidden => callbacks.current.onHiddenSeriesChange?.(hidden),
         onViewportChange: viewport => callbacks.current.onViewportChange?.(viewport),
@@ -83,4 +98,5 @@ export function Chart(props: ChartProps) {
   return <div ref={host} className={props.className} />;
 }
 
-export type { ChartData, ChartOptions, ChartController, ChartMountOptions } from '@neural-charts/web';
+export type { ChartData, ChartOptions, ChartController, ChartMountOptions, ChartPlotActivation, ChartPointAnnotation } from '@neural-charts/web';
+export type { ChartNetworkEditingOptions, ChartNetworkNodeEdit } from '@neural-charts/web';

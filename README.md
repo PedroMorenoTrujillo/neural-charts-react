@@ -39,6 +39,8 @@ Use a React ref and `getController()` to access exports. The controller is avail
 
 [Documentation and runnable examples](https://charts.neuralui.org/docs/react?framework=react)
 
+For Gantt editing, use `onGanttTaskEdit` to receive and apply task changes with `applyGanttTaskEdit` from `@neural-charts/web`. Use `onGanttDrag` to observe drag phases. [Interactive example](https://charts.neuralui.org/charts/gantt/editing?framework=react&lang=en).
+
 ## Español
 
 Adaptador de Neural Charts Web para React 19. En una aplicación React DOM 19, instala el adaptador y el renderer:
@@ -50,3 +52,5 @@ npm install @neural-charts/react @neural-charts/web
 Importa `Chart` desde `@neural-charts/react` y pasa los datos y opciones como props. El [ejemplo anterior](#quick-start) muestra una serie de línea y estado controlado para la visibilidad de las series. Pasa un `instanceId` estable si necesitas identificar una gráfica concreta.
 
 Consulta la [guía de React](https://charts.neuralui.org/docs/react?framework=react&lang=es) para ver eventos, personalización y ejemplos.
+
+En un Gantt editable, recibe la propuesta mediante `onGanttTaskEdit` y aplícala a los datos con `applyGanttTaskEdit` de `@neural-charts/web`. `onGanttDrag` informa de las fases de arrastre. [Ejemplo interactivo](https://charts.neuralui.org/charts/gantt/editing?framework=react&lang=es).
