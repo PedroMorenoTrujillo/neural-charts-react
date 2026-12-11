@@ -98,5 +98,5 @@ export function Chart(props: ChartProps) {
   return <div ref={host} className={props.className} />;
 }
 
-export type { ChartData, ChartOptions, ChartController, ChartMountOptions, ChartPlotActivation } from '@neural-charts/web';
+export type { ChartData, ChartOptions, ChartController, ChartMountOptions, ChartPlotActivation, ChartPointAnnotation } from '@neural-charts/web';
 export type { ChartNetworkEditingOptions, ChartNetworkNodeEdit } from '@neural-charts/web';
