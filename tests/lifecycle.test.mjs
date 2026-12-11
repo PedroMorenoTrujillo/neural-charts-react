@@ -65,7 +65,15 @@ test('forwards Gantt edits and drag phases to current React callbacks', async t 
 test('renders a host, keeps a controller across updates, and uses fresh callbacks', async t => {
   const { mounts, render } = setup(t);
   const ref = createRef();
-  const signals = ['onPointActivate', 'onSelectionChange', 'onHiddenSeriesChange', 'onViewportChange', 'onDiagnostic'];
+  const signals = [
+    'onPointActivate',
+    'onPlotActivate',
+    'onNetworkNodeEdit',
+    'onSelectionChange',
+    'onHiddenSeriesChange',
+    'onViewportChange',
+    'onDiagnostic',
+  ];
   const callbacks = Object.fromEntries(signals.map(signal => [signal, mock.fn()]));
   const props = { data, options, className: 'weekly-chart', ref };
   await render(props);
